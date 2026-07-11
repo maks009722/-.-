@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Гараж.12 — СТО в Первомайську</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --graphite: #1c1f22;
+    --graphite-2: #24282c;
+    --panel: #2b3035;
+    --concrete: #edeae3;
+    --concrete-dim: #c9c5bb;
+    --signal: #f5c518;
+    --signal-dim: #cfa60f;
+    --oxide: #b23a2e;
+    --chrome: #8a9096;
+    --line: rgba(237,234,227,0.12);
+    --radius: 4px;
+    --display: 'Bebas Neue', sans-serif;
+    --body: 'Manrope', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--graphite);
+    color:var(--concrete);
+    font-family:var(--body);
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{display:block;max-width:100%;}
+  a{color:inherit;text-decoration:none;}
+  ul{list-style:none;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px;}
+
+  h1,h2,h3{font-family:var(--display);letter-spacing:0.02em;font-weight:400;line-height:1.02;}
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12.5px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--signal);
+  }
+
+  :focus-visible{outline:2px solid var(--signal);outline-offset:3px;}
+
+  /* ===== жетон майстерні (сигнатура) ===== */
+  .tag{
+    position:relative;
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    background:var(--signal);
+    color:var(--graphite);
+    font-family:var(--mono);
+    font-weight:700;
+    font-size:13px;
+    letter-spacing:0.03em;
+    padding:10px 20px 10px 30px;
+    border-radius:3px;
+    white-space:nowrap;
+  }
+  .tag::before{
+    content:"";
+    position:absolute;
+    left:12px;
+    top:50%;
+    transform:translateY(-50%);
+    width:7px;height:7px;
+    border-radius:50%;
+    background:var(--graphite);
+    box-shadow:0 0 0 2px rgba(28,31,34,0.25);
+  }
+  .tag.ghost{
+    background:transparent;
+    color:var(--signal);
+    border:1.5px dashed var(--signal-dim);
+  }
+  .tag.ghost::before{background:var(--signal);box-shadow:none;}
+
+  /* ===== header ===== */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    background:rgba(28,31,34,0.88);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;height:76px;}
+  .logo{font-family:var(--display);font-size:26px;letter-spacing:0.03em;color:var(--concrete);}
+  .logo span{color:var(--signal);}
+  .nav-links{display:flex;gap:32px;align-items:center;}
+  .nav-links a{
+    font-size:14.5px;font-weight:600;color:var(--concrete-dim);
+    transition:color .2s;
+  }
+  .nav-links a:hover{color:var(--signal);}
+  .nav-phone{font-family:var(--mono);font-size:14.5px;color:var(--concrete);}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--signal);color:var(--graphite);
+    font-weight:700;font-size:14.5px;
+    padding:12px 22px;border-radius:3px;border:none;cursor:pointer;
+    transition:transform .15s, background .15s;
+  }
+  .btn:hover{background:#ffd23f;transform:translateY(-1px);}
+  .btn-ghost{
+    background:transparent;color:var(--concrete);border:1.5px solid var(--line);
+  }
+  .btn-ghost:hover{border-color:var(--signal);color:var(--signal);background:transparent;transform:none;}
+  .burger{display:none;}
+
+  /* ===== hero ===== */
+  .hero{
+    position:relative;
+    min-height:100svh;
+    display:flex;
+    align-items:flex-end;
+    padding-top:76px;
+    overflow:hidden;
+  }
+  .hero-bg{
+    position:absolute;inset:0;
+    background:
+      linear-gradient(180deg, rgba(20,22,24,0.55) 0%, rgba(20,22,24,0.72) 45%, rgba(18,20,22,0.96) 100%),
+      url('https://images.unsplash.com/photo-1643700973089-baa86a1ab9ee?w=1800&q=80&auto=format&fit=crop') center/cover no-repeat;
+  }
+  .hero-content{position:relative;z-index:2;padding-bottom:88px;width:100%;}
+  .hero-eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:22px;}
+  .hero-eyebrow .dash{width:34px;height:1.5px;background:var(--signal);}
+  .hero h1{
+    font-size:clamp(56px, 10vw, 128px);
+    color:var(--concrete);
+    margin-bottom:18px;
+  }
+  .hero h1 em{font-style:normal;color:var(--signal);}
+  .hero-sub{
+    max-width:520px;
+    color:var(--concrete-dim);
+    font-size:17px;
+    margin-bottom:36px;
+  }
+  .hero-actions{display:flex;gap:16px;flex-wrap:wrap;align-items:center;}
+
+  .hero-ticket{
+    position:absolute;
+    right:24px; top:120px;
+    z-index:2;
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:22px 24px;
+    width:230px;
+    font-family:var(--mono);
+  }
+  .hero-ticket .num{font-family:var(--display);font-size:44px;color:var(--signal);line-height:1;}
+  .hero-ticket .cap{font-size:11.5px;color:var(--chrome);text-transform:uppercase;letter-spacing:.08em;margin-top:4px;}
+  .hero-ticket hr{border:none;border-top:1px dashed var(--line);margin:14px 0;}
+  .hero-ticket .row{display:flex;justify-content:space-between;font-size:12.5px;color:var(--concrete-dim);margin-bottom:6px;}
+
+  /* ===== stat strip ===== */
+  .stats{
+    background:var(--graphite-2);
+    border-bottom:1px solid var(--line);
+    border-top:1px solid var(--line);
+  }
+  .stats .wrap{
+    display:grid;grid-template-columns:repeat(4,1fr);
+  }
+  .stat{
+    padding:34px 20px;
+    border-right:1px solid var(--line);
+    text-align:left;
+  }
+  .stat:last-child{border-right:none;}
+  .stat .n{font-family:var(--display);font-size:44px;color:var(--signal);}
+  .stat .l{font-size:13px;color:var(--concrete-dim);margin-top:2px;}
+
+  /* ===== section basics ===== */
+  section{padding:110px 0;}
+  .section-head{
+    display:flex;justify-content:space-between;align-items:flex-end;
+    margin-bottom:56px;gap:24px;flex-wrap:wrap;
+  }
+  .section-head h2{font-size:clamp(38px,5vw,58px);}
+  .section-head p{max-width:380px;color:var(--concrete-dim);font-size:15px;}
+
+  /* ===== services ===== */
+  .services-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .service{
+    background:var(--graphite);
+    padding:32px 30px 30px;
+    position:relative;
+    transition:background .2s;
+  }
+  .service:hover{background:var(--graphite-2);}
+  .service .idx{font-family:var(--mono);font-size:12px;color:var(--chrome);}
+  .service h3{font-family:var(--body);font-weight:700;font-size:19px;margin:14px 0 10px;letter-spacing:0;}
+  .service p{color:var(--concrete-dim);font-size:14.5px;margin-bottom:20px;}
+  .price-tag{font-family:var(--mono);font-size:13px;color:var(--signal);border:1px dashed var(--signal-dim);display:inline-block;padding:5px 12px;border-radius:3px;}
+
+  /* ===== process ===== */
+  .process{background:var(--graphite-2);}
+  .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:20px;}
+  .step{position:relative;padding-top:20px;}
+  .step .n{
+    font-family:var(--display);font-size:64px;color:transparent;
+    -webkit-text-stroke:1.5px var(--signal-dim);
+    line-height:1;
+    margin-bottom:14px;
+  }
+  .step h3{font-family:var(--body);font-weight:700;font-size:16.5px;margin-bottom:8px;}
+  .step p{font-size:13.5px;color:var(--concrete-dim);}
+  .step:not(:last-child)::after{
+    content:"";position:absolute;top:34px;left:calc(100% - 6px);width:24px;height:1px;
+    background:var(--signal-dim);
+  }
+
+  /* ===== gallery ===== */
+  .gallery{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:200px 200px;gap:14px;}
+  .gallery img{width:100%;height:100%;object-fit:cover;border-radius:5px;filter:saturate(0.9) contrast(1.05);}
+  .gallery a:first-child{grid-row:span 2;}
+  .gallery a:first-child img{height:100%;}
+
+  /* ===== why us ===== */
+  .why{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+  .why-list{display:flex;flex-direction:column;gap:26px;}
+  .why-item{display:flex;gap:18px;}
+  .why-item .mark{
+    font-family:var(--mono);color:var(--signal);font-weight:700;font-size:13px;
+    width:34px;height:34px;border:1px solid var(--signal-dim);border-radius:50%;
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  }
+  .why-item h3{font-family:var(--body);font-weight:700;font-size:17px;margin-bottom:5px;}
+  .why-item p{font-size:14px;color:var(--concrete-dim);}
+  .why-photo{position:relative;border-radius:6px;overflow:hidden;}
+  .why-photo img{width:100%;height:460px;object-fit:cover;}
+  .why-photo .badge{
+    position:absolute;bottom:18px;left:18px;
+    background:var(--graphite);border:1px solid var(--line);
+    padding:14px 18px;border-radius:4px;
+  }
+  .why-photo .badge .n{font-family:var(--display);font-size:30px;color:var(--signal);}
+  .why-photo .badge .l{font-family:var(--mono);font-size:11px;color:var(--concrete-dim);text-transform:uppercase;}
+
+  /* ===== pricing ===== */
+  .price-table{width:100%;border-collapse:collapse;}
+  .price-table th{
+    text-align:left;font-family:var(--mono);font-size:12px;text-transform:uppercase;
+    letter-spacing:.08em;color:var(--chrome);padding:14px 0;border-bottom:1px solid var(--line);
+  }
+  .price-table td{padding:20px 0;border-bottom:1px solid var(--line);font-size:15.5px;}
+  .price-table tr td:last-child{font-family:var(--mono);color:var(--signal);text-align:right;font-size:15px;}
+  .price-table tr td:first-child{font-weight:600;}
+  .price-note{color:var(--concrete-dim);font-size:13.5px;}
+
+  /* ===== testimonials ===== */
+  .testimonials{background:var(--graphite-2);}
+  .test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);}
+  .test{background:var(--graphite-2);padding:30px 28px;}
+  .test .stars{color:var(--signal);font-size:14px;margin-bottom:16px;letter-spacing:2px;}
+  .test p{font-size:14.5px;color:var(--concrete-dim);margin-bottom:20px;}
+  .test .who{display:flex;justify-content:space-between;font-family:var(--mono);font-size:12.5px;color:var(--chrome);border-top:1px dashed var(--line);padding-top:14px;}
+  .test .who b{color:var(--concrete);font-family:var(--body);}
+
+  /* ===== contact ===== */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;}
+  .contact-info .row{display:flex;gap:18px;padding:20px 0;border-bottom:1px solid var(--line);}
+  .contact-info .row .k{font-family:var(--mono);font-size:12px;color:var(--chrome);text-transform:uppercase;letter-spacing:.06em;width:110px;flex-shrink:0;padding-top:2px;}
+  .contact-info .row .v{font-size:15.5px;}
+  .contact-info .row .v small{display:block;color:var(--concrete-dim);font-size:13px;margin-top:2px;}
+  .map-box{border-radius:6px;overflow:hidden;border:1px solid var(--line);height:100%;min-height:320px;}
+  .map-box iframe{width:100%;height:100%;border:0;filter:grayscale(0.4) invert(0.9) contrast(0.9);}
+
+  /* ===== footer ===== */
+  footer{border-top:1px solid var(--line);padding:44px 0;}
+  .foot-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;}
+  .foot-row .logo{font-size:22px;}
+  .foot-links{display:flex;gap:24px;font-size:13.5px;color:var(--concrete-dim);}
+  .foot-links a:hover{color:var(--signal);}
+  .foot-copy{font-family:var(--mono);font-size:12px;color:var(--chrome);margin-top:18px;}
+
+  @media (max-width:900px){
+    .nav-links, .nav-phone{display:none;}
+    .burger{display:block;background:none;border:1px solid var(--line);color:var(--concrete);width:44px;height:44px;border-radius:3px;font-size:18px;}
+    .hero-ticket{display:none;}
+    .stats .wrap{grid-template-columns:repeat(2,1fr);}
+    .stat:nth-child(2){border-right:none;}
+    .services-grid{grid-template-columns:repeat(1,1fr);}
+    .steps{grid-template-columns:1fr;gap:34px;}
+    .step:not(:last-child)::after{display:none;}
+    .gallery{grid-template-columns:1fr 1fr;grid-template-rows:160px 160px 160px;}
+    .gallery a:first-child{grid-row:span 1;}
+    .why{grid-template-columns:1fr;}
+    .why-photo img{height:320px;}
+    .contact-grid{grid-template-columns:1fr;}
+    .test-grid{grid-template-columns:1fr;}
+    section{padding:70px 0;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="logo">ГАРАЖ<span>.12</span></a>
+    <nav class="nav-links">
+      <a href="#services">Послуги</a>
+      <a href="#process">Як працюємо</a>
+      <a href="#prices">Ціни</a>
+      <a href="#reviews">Відгуки</a>
+      <a href="#contact">Контакти</a>
+    </nav>
+    <div style="display:flex;align-items:center;gap:22px;">
+      <span class="nav-phone">+380 51 234 56 78</span>
+      <a href="#contact" class="btn">Записатись</a>
+      <button class="burger" aria-label="Меню">☰</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-bg"></div>
+  <div class="wrap hero-content">
+    <div class="hero-eyebrow">
+      <span class="dash"></span>
+      <span class="eyebrow">СТО у Первомайську · 12 підйомників у роботі</span>
+    </div>
+    <h1>Авто <em>приймаємо</em><br>без черги і без «завтра»</h1>
+    <p class="hero-sub">Діагностика, ходова, двигун, кузов і шиномонтаж — в одному гаражі. Кажемо чесну ціну до ремонту, а не після.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn">Записатись на діагностику</a>
+      <a href="#services" class="btn btn-ghost">Усі послуги ↓</a>
+    </div>
+  </div>
+  <div class="hero-ticket">
+    <div class="num">№12</div>
+    <div class="cap">наряд-жетон майстерні</div>
+    <hr>
+    <div class="row"><span>Бокс</span><span>2 з 12</span></div>
+    <div class="row"><span>Черга сьогодні</span><span>~35 хв</span></div>
+    <div class="row"><span>Гарантія робіт</span><span>12 міс</span></div>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="wrap stats-inner" style="display:grid;grid-template-columns:repeat(4,1fr);">
+    <div class="stat"><div class="n">9</div><div class="l">років у Первомайську</div></div>
+    <div class="stat"><div class="n">12</div><div class="l">підйомників одночасно</div></div>
+    <div class="stat"><div class="n">4200+</div><div class="l">авто щороку</div></div>
+    <div class="stat"><div class="n">35 хв</div><div class="l">до діагнозу несправності</div></div>
+  </div>
+</div>
+
+<section id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Послуги гаража</h2>
+      <p>Від заміни масла за 20 хвилин до повного відновлення ходової. Ціна — після діагностики, без сюрпризів у чеку.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service">
+        <div class="idx">БОКС 01</div>
+        <h3>Комп'ютерна діагностика</h3>
+        <p>Зчитування помилок ЕБУ, перевірка датчиків і систем перед тим, як щось знімати з авто.</p>
+        <span class="price-tag">від 350 ₴</span>
+      </div>
+      <div class="service">
+        <div class="idx">БОКС 02</div>
+        <h3>Заміна масла й фільтрів</h3>
+        <p>Оригінальні та аналогові масла, підбір під ваш двигун і пробіг, поки ви п'єте каву в холі.</p>
+        <span class="price-tag">від 450 ₴</span>
+      </div>
+      <div class="service">
+        <div class="idx">БОКС 03</div>
+        <h3>Ходова частина</h3>
+        <p>Стійки, важелі, сайлентблоки, розвал-сходження — усуваємо стук і «тягне вбік».</p>
+        <span class="price-tag">від 1200 ₴</span>
+      </div>
+      <div class="service">
+        <div class="idx">БОКС 04</div>
+        <h3>Гальмівна система</h3>
+        <p>Колодки, диски, супорти, заміна гальмівної рідини. Перевіряємо перед видачею на майданчику.</p>
+        <span class="price-tag">від 900 ₴</span>
+      </div>
+      <div class="service">
+        <div class="idx">БОКС 05</div>
+        <h3>Ремонт двигуна</h3>
+        <p>Від заміни прокладок і ременя ГРМ до капітального ремонту — з дефектуванням і фото звітом.</p>
+        <span class="price-tag">від 2500 ₴</span>
+      </div>
+      <div class="service">
+        <div class="idx">БОКС 06</div>
+        <h3>Шиномонтаж і балансування</h3>
+        <p>Сезонне перевзування, ремонт проколів, балансування на верстаті. Без пошкодження дисків.</p>
+        <span class="price-tag">від 800 ₴</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="process" id="process">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Як проходить ремонт</h2>
+      <p>П'ять кроків від дзвінка до видачі ключів — той самий порядок для будь-якої машини в гаражі.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="n">01</div>
+        <h3>Прийом і запис</h3>
+        <p>Телефонуєте або пишете — узгоджуємо час і вільний бокс.</p>
+      </div>
+      <div class="step">
+        <div class="n">02</div>
+        <h3>Діагностика</h3>
+        <p>Знаходимо причину, а не симптом. Показуємо на підйомнику.</p>
+      </div>
+      <div class="step">
+        <div class="n">03</div>
+        <h3>Кошторис</h3>
+        <p>Фіксуємо ціну і термін письмово, до початку робіт.</p>
+      </div>
+      <div class="step">
+        <div class="n">04</div>
+        <h3>Ремонт</h3>
+        <p>Працює один майстер на авто від початку до кінця.</p>
+      </div>
+      <div class="step">
+        <div class="n">05</div>
+        <h3>Видача</h3>
+        <p>Тест-драйв разом з майстром і гарантія 12 місяців.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery-section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Гараж зсередини</h2>
+      <p>12 боксів, свій склад запчастин і зона очікування з кавою.</p>
+    </div>
+    <div class="gallery">
+      <a href="#"><img src="https://images.unsplash.com/photo-1596986952526-3be237187071?w=1000&q=80&auto=format&fit=crop" alt="Авто на СТО в боксі"></a>
+      <a href="#"><img src="https://images.unsplash.com/photo-1645445522156-9ac06bc7a767?w=700&q=80&auto=format&fit=crop" alt="Шиномонтаж, робота з колесом"></a>
+      <a href="#"><img src="https://images.unsplash.com/photo-1637640125496-31852f042a60?w=700&q=80&auto=format&fit=crop" alt="Інструменти майстерні"></a>
+      <a href="#"><img src="https://images.unsplash.com/photo-1517026575980-3e1e2dedeab4?w=700&q=80&auto=format&fit=crop" alt="Приладова панель під час діагностики"></a>
+      <a href="#"><img src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?w=700&q=80&auto=format&fit=crop" alt="Заміна масла двигуна"></a>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="wrap why">
+    <div class="why-photo">
+      <img src="https://images.unsplash.com/photo-1625047509248-ec889cbff17f?w=900&q=80&auto=format&fit=crop" alt="Майстер СТО біля автомобіля">
+      <div class="badge">
+        <div class="n">12</div>
+        <div class="l">місяців гарантії</div>
+      </div>
+    </div>
+    <div class="why-list">
+      <div class="eyebrow" style="margin-bottom:6px;">Чому саме цей гараж</div>
+      <h2 style="font-size:38px;margin-bottom:8px;">Ремонтуємо так,<br>як собі</h2>
+      <div class="why-item">
+        <div class="mark">01</div>
+        <div><h3>Одна машина — один майстер</h3><p>Ваше авто не переходить з рук в руки — відповідальність несе конкретна людина.</p></div>
+      </div>
+      <div class="why-item">
+        <div class="mark">02</div>
+        <div><h3>Старі деталі — на руки</h3><p>Показуємо, що саме зняли і чому. Забираєте старі запчастини з собою.</p></div>
+      </div>
+      <div class="why-item">
+        <div class="mark">03</div>
+        <div><h3>Фіксована ціна після діагностики</h3><p>Кошторис узгоджується письмово — у рахунку не з'являється нічого зайвого.</p></div>
+      </div>
+      <div class="why-item">
+        <div class="mark">04</div>
+        <div><h3>Підмінне авто на ремонт</h3><p>Для робіт довше доби — за попереднім записом видаємо авто на заміну.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="prices">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Ціни на популярні роботи</h2>
+      <p>Орієнтовна вартість без вартості запчастин. Точну суму назвемо після огляду.</p>
+    </div>
+    <table class="price-table">
+      <thead><tr><th>Роботи</th><th>Термін</th><th>Вартість</th></tr></thead>
+      <tbody>
+        <tr><td>Заміна масла і фільтра</td><td style="color:var(--concrete-dim)">20–30 хв</td><td>від 450 ₴</td></tr>
+        <tr><td>Комп'ютерна діагностика</td><td style="color:var(--concrete-dim)">30–40 хв</td><td>від 350 ₴</td></tr>
+        <tr><td>Заміна колодок (вісь)</td><td style="color:var(--concrete-dim)">40–60 хв</td><td>від 900 ₴</td></tr>
+        <tr><td>Шиномонтаж, 4 колеса</td><td style="color:var(--concrete-dim)">40 хв</td><td>від 800 ₴</td></tr>
+        <tr><td>Заміна ременя ГРМ</td><td style="color:var(--concrete-dim)">2–4 год</td><td>від 1800 ₴</td></tr>
+        <tr><td>Розвал-сходження</td><td style="color:var(--concrete-dim)">40 хв</td><td>від 700 ₴</td></tr>
+        <tr><td>Кузовний ремонт і фарбування</td><td style="color:var(--concrete-dim)">за оцінкою</td><td>за домовленістю</td></tr>
+      </tbody>
+    </table>
+    <p class="price-note" style="margin-top:18px;">Ціни станом на 2026 рік, орієнтовні для легкових авто класу С.</p>
+  </div>
+</section>
+
+<section class="testimonials" id="reviews">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Що кажуть після ремонту</h2>
+    </div>
+    <div class="test-grid">
+      <div class="test">
+        <div class="stars">★★★★★</div>
+        <p>Приїхав з підозрою на ходову — показали на підйомнику, що саме стукає. Полагодили за годину, дешевше, ніж думав.</p>
+        <div class="who"><b>Олександр К.</b><span>Skoda Octavia</span></div>
+      </div>
+      <div class="test">
+        <div class="stars">★★★★★</div>
+        <p>Даю машину на діагностику вже третій рік. Жодного разу не «знайшли» зайвого — кажуть чесно, що можна почекати.</p>
+        <div class="who"><b>Ірина В.</b><span>Renault Duster</span></div>
+      </div>
+      <div class="test">
+        <div class="stars">★★★★★</div>
+        <p>Замінили ГРМ день у день, віддали старий ремінь, показали знос. Видно, що не женуть на новий продаж деталей.</p>
+        <div class="who"><b>Максим П.</b><span>VW Passat B7</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Як доїхати і записатись</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="row"><div class="k">Адреса</div><div class="v">Первомайськ, Миколаївська обл.<small>вул. Промислова, 14</small></div></div>
+        <div class="row"><div class="k">Телефон</div><div class="v">+380 51 234 56 78<small>дзвінки та Viber/Telegram</small></div></div>
+        <div class="row"><div class="k">Графік</div><div class="v">Пн–Сб: 8:00–19:00<small>Нд — вихідний</small></div></div>
+        <div class="row"><div class="k">Пошта</div><div class="v">record@garage12.ua</div></div>
+        <a href="#" class="btn" style="margin-top:28px;">Написати в Telegram</a>
+      </div>
+      <div class="map-box">
+        <iframe src="https://www.google.com/maps?q=Первомайськ,Миколаївська+область,вулиця+Промислова&output=embed" loading="lazy" title="Карта розташування СТО"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-row">
+      <a href="#top" class="logo">ГАРАЖ<span>.12</span></a>
+      <div class="foot-links">
+        <a href="#services">Послуги</a>
+        <a href="#prices">Ціни</a>
+        <a href="#reviews">Відгуки</a>
+        <a href="#contact">Контакти</a>
+      </div>
+    </div>
+    <div class="foot-copy">© 2026 СТО «Гараж.12», Первомайськ. Усі роботи виконуються з гарантією 12 місяців.</div>
+  </div>
+</footer>
+
+</body>
+</html>
